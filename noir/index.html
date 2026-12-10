@@ -423,7 +423,11 @@ track.insertAdjacentHTML('beforeend',`<div class="end-card"><span class="mono ho
   const L=[...h.querySelectorAll('i')];
   if(RM)return;
   const fBlur=document.querySelector('#hg feGaussianBlur'),fSpec=document.querySelector('#hg feSpecularLighting');
-  const liquid=k=>{fBlur.setAttribute('stdDeviation',(k*8.5).toFixed(2));fSpec.setAttribute('specularConstant',(k*1.25).toFixed(2))};
+  /* blur is tuned for the desktop size (108px); smaller type gets proportionally less, or thin strokes vanish */
+  const fSoft=document.querySelectorAll('#hg feGaussianBlur')[1];let sz=1;
+  const size=()=>{sz=Math.min(1,parseFloat(getComputedStyle(h).fontSize)/108);fSoft.setAttribute('stdDeviation',(3.2*sz).toFixed(2))};
+  size();addEventListener('resize',size);
+  const liquid=k=>{fBlur.setAttribute('stdDeviation',(k*8.5*sz).toFixed(2));fSpec.setAttribute('specularConstant',(k*1.25).toFixed(2))};
   const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,clamp=x=>Math.max(0,Math.min(1,x));
   const MELT=1250,POOL=750,REFORM=900;
   let vis=false,busy=false,timer=0;
@@ -431,7 +435,9 @@ track.insertAdjacentHTML('beforeend',`<div class="end-card"><span class="mono ho
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!busy)later(1500)},{threshold:.5}).observe(row);
   function cycle(){
     if(!vis||busy)return;busy=true;
-    const floorY=row.getBoundingClientRect().bottom;
+    /* pool on the row's bottom rule; when the paragraph stacks under the heading (phones), pool just under the heading instead */
+    const hb=h.getBoundingClientRect().bottom,stacked=row.querySelector('p').getBoundingClientRect().top>=hb-2;
+    const floorY=stacked?hb+14:row.getBoundingClientRect().bottom;
     const S=L.map((el,i)=>{el.style.transition='none';const r=el.getBoundingClientRect();
       return{el,i,floor:Math.max(8,floorY-r.bottom-1),delay:420+Math.random()*560,drift:(Math.random()-.5)*26,m:0}});
     liquid(0);h.style.filter='url(#hg)';h.style.color='#cfd8df';
@@ -481,12 +487,18 @@ track.insertAdjacentHTML('beforeend',`<div class="end-card"><span class="mono ho
     {f:"'Switzer'",w:600,s:.8,ls:'-.03em'}
   ];
   const setFont=(el,p)=>{const t=el.style;t.fontFamily=p.f+',serif';t.fontWeight=p.w;t.fontStyle=p.st||'normal';t.fontSize=p.s+'em';t.textTransform=p.tt||'none';t.letterSpacing=p.ls||'0'};
+  /* phones and tablets: a flat flap (squash and spring back) instead of a 3D card turn, because mobile browsers
+     can drop gradient-filled letters while they are turned in 3D and leave gaps in the word */
+  const flat=matchMedia('(hover:none)').matches;
+  if(flat){h.style.perspective='none';L.forEach(el=>{el.style.backfaceVisibility='visible';el.style.willChange='auto'})}
+  const D=flat?[{transform:'scaleY(1)'},{transform:'scaleY(.02)'}]:[{transform:'rotateX(0)'},{transform:'rotateX(-92deg)'}],
+        U=flat?[{transform:'scaleY(.02)'},{transform:'scaleY(1.12)',offset:.7},{transform:'scaleY(1)'}]:[{transform:'rotateX(92deg)'},{transform:'rotateX(-12deg)',offset:.7},{transform:'rotateX(0)'}];
   const flip=(el,p,delay)=>setTimeout(()=>{
     /* first half holds its end pose until the second half takes over, so there is never an upright frame in between */
-    const down=el.animate([{transform:'rotateX(0)'},{transform:'rotateX(-92deg)'}],{duration:190,easing:'cubic-bezier(.6,0,.9,.4)',fill:'forwards'});
+    const down=el.animate(D,{duration:190,easing:'cubic-bezier(.6,0,.9,.4)',fill:'forwards'});
     down.finished.then(()=>{
       setFont(el,p);measure();
-      el.animate([{transform:'rotateX(92deg)'},{transform:'rotateX(-12deg)',offset:.7},{transform:'rotateX(0)'}],{duration:300,easing:'cubic-bezier(.1,.6,.3,1)'});
+      el.animate(U,{duration:300,easing:'cubic-bezier(.1,.6,.3,1)'});
       down.cancel()})},delay);
   let k=0,vis=false,ready=false,timer=0;
   const wave=()=>{k=(k+1)%F.length;L.forEach((el,i)=>flip(el,F[k],i*75))};
