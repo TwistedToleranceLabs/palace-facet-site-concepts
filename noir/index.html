@@ -471,8 +471,10 @@ track.insertAdjacentHTML('beforeend',`<div class="end-card"><span class="mono ho
   h.setAttribute('aria-label',text);
   h.innerHTML=text.split(' ').map(w=>`<span aria-hidden="true" style="white-space:nowrap">${[...w].map(c=>`<i style="--i:${n++}">${c}</i>`).join('')}</span>`).join(' ');
   const L=[...h.querySelectorAll('i')];
-  function measure(){const x0=h.getBoundingClientRect().left;h.style.setProperty('--W',h.clientWidth+'px');
-    L.forEach(el=>{const t=el.style.transform;el.style.setProperty('--L',(el.offsetLeft-h.offsetLeft)+'px')})}
+  /* --W (the gradient's span) is set from the resting word only; re-measuring it on every flip re-stretched the colours
+     across the whole word each time one letter changed width. Flips only update the letters' own offsets (--L). */
+  const offsets=()=>L.forEach(el=>el.style.setProperty('--L',(el.offsetLeft-h.offsetLeft)+'px'));
+  function measure(){h.style.setProperty('--W',h.clientWidth+'px');offsets()}
   measure();addEventListener('resize',measure);document.fonts.ready.then(measure);
   if(RM)return;
   /* rolodex: a wave runs left to right, each letter flips down, changes typeface, and flips back up */
@@ -491,13 +493,15 @@ track.insertAdjacentHTML('beforeend',`<div class="end-card"><span class="mono ho
      can drop gradient-filled letters while they are turned in 3D and leave gaps in the word */
   const flat=matchMedia('(hover:none)').matches;
   if(flat){h.style.perspective='none';L.forEach(el=>{el.style.backfaceVisibility='visible';el.style.willChange='auto'})}
-  const D=flat?[{transform:'scaleY(1)'},{transform:'scaleY(.02)'}]:[{transform:'rotateX(0)'},{transform:'rotateX(-92deg)'}],
-        U=flat?[{transform:'scaleY(.02)'},{transform:'scaleY(1.12)',offset:.7},{transform:'scaleY(1)'}]:[{transform:'rotateX(92deg)'},{transform:'rotateX(-12deg)',offset:.7},{transform:'rotateX(0)'}];
+  /* the card turns to a thin sliver (not fully edge-on), swaps face there and turns back, so no letter ever
+     drops out of the word mid-wave */
+  const D=flat?[{transform:'scaleY(1)'},{transform:'scaleY(.16)'}]:[{transform:'rotateX(0)'},{transform:'rotateX(-76deg)'}],
+        U=flat?[{transform:'scaleY(.16)'},{transform:'scaleY(1.1)',offset:.7},{transform:'scaleY(1)'}]:[{transform:'rotateX(76deg)'},{transform:'rotateX(-10deg)',offset:.7},{transform:'rotateX(0)'}];
   const flip=(el,p,delay)=>setTimeout(()=>{
     /* first half holds its end pose until the second half takes over, so there is never an upright frame in between */
     const down=el.animate(D,{duration:190,easing:'cubic-bezier(.6,0,.9,.4)',fill:'forwards'});
     down.finished.then(()=>{
-      setFont(el,p);measure();
+      setFont(el,p);offsets();
       el.animate(U,{duration:300,easing:'cubic-bezier(.1,.6,.3,1)'});
       down.cancel()})},delay);
   let k=0,vis=false,ready=false,timer=0;
