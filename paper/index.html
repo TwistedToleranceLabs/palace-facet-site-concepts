@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2308080a%27/%3E%3Cpath d=%27M16 5 27 13 16 27 5 13z%27 fill=%27%23ff4a1c%27/%3E%3C/svg%3E">
+<title>Palace & Facet — Handmade websites, brands and campaigns · Metro Atlanta</title>
+<meta name="description" content="Palace & Facet builds custom websites, brand identities, ad campaigns and motion for local businesses in Metro Atlanta. No shared templates.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@300,301,400,401,700,800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=supreme@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe9dc;--paper2:#e5ddcb;--sheet:#f8f4ea;--ink:#191713;--mute:#6f685b;--red:#e2401f;--blue:#2847d2;--line:#19171333;--serif:'Bespoke Serif',serif;--sans:'Supreme',system-ui,sans-serif;--mono:'Courier Prime',monospace;--hand:'Reenie Beanie',cursive;--pad:clamp(18px,3.6vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+html{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{font-size:17px;line-height:1.5;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;mix-blend-mode:multiply;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:var(--sheet)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.hand{font-family:var(--hand);color:var(--blue);font-size:26px;line-height:1.05}
+h1,h2,h3{font-family:var(--serif);font-weight:400;font-variation-settings:"SOFT" 60}
+em{font-style:italic;color:var(--red)}
+.hl{background:linear-gradient(transparent 58%,#f6dc5a 58% 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size 1s .3s cubic-bezier(.2,.8,.1,1)}
+.in .hl,.hl.in{background-size:100% 100%}
+
+/* masthead */
+.mast{padding:14px var(--pad) 0}
+.mast .top{display:flex;justify-content:space-between;gap:20px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.mast .name{font:900 clamp(44px,12vw,230px)/.8 var(--serif);letter-spacing:-.045em;text-align:center;padding:.1em 0 .12em;border-bottom:4px double var(--ink);white-space:nowrap;font-variation-settings:"SOFT" 100,"opsz" 144}
+.mast .name i{font-weight:300;color:var(--red)}
+.tabs{display:flex;border-bottom:1px solid var(--ink);position:sticky;top:0;z-index:40;background:var(--paper)}
+.tabs a{flex:1;text-align:center;padding:13px 6px;border-right:1px solid var(--ink);transition:background .25s,color .25s}
+.tabs a:last-child{border-right:0;background:var(--ink);color:var(--paper)}
+.tabs a:hover{background:var(--red);color:var(--sheet)}
+@media(max-width:700px){.tabs a:nth-child(n+2):nth-child(-n+4){display:none}.mast .top span:nth-child(2){display:none}}
+
+/* hero desk */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3vw;padding:clamp(28px,4vw,60px) var(--pad) 0;min-height:calc(100svh - 300px);position:relative}
+.hero h1{font-size:clamp(46px,6.3vw,116px);line-height:.92;letter-spacing:-.03em}
+.hero .lede{max-width:40ch;margin:28px 0 30px;font-size:19px}
+.hero .note{position:absolute;left:calc(var(--pad) + 250px);bottom:38px;transform:rotate(-5deg)}
+.btn{display:inline-block;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:16px 22px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--red);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:5px 5px 0 var(--ink)}.btn.ghost:hover{box-shadow:2px 2px 0 var(--ink)}
+.desk{position:relative;min-height:560px}
+.print{position:absolute;width:58%;background:var(--sheet);padding:10px 10px 34px;box-shadow:0 1px 1px #0002,0 14px 30px -12px #0006;cursor:grab;touch-action:none;transition:transform .9s cubic-bezier(.2,.9,.2,1),box-shadow .3s,opacity .4s;user-select:none}
+.print.drag{cursor:grabbing;transition:none;box-shadow:0 2px 2px #0002,0 40px 60px -20px #0008}
+.print::before{content:"";position:absolute;left:50%;top:-13px;width:92px;height:26px;margin-left:-46px;background:#e9dc9c99;transform:rotate(-2deg);box-shadow:0 1px 2px #0002;backdrop-filter:blur(1px)}
+.print .lab{position:absolute;left:12px;right:12px;bottom:9px;display:flex;justify-content:space-between;color:var(--mute);font-size:10px}
+.print:not(.dealt){transform:translate(0,-70vh) rotate(28deg)!important;opacity:0}
+.desk .tip{position:absolute;right:0;bottom:-6px;transform:rotate(4deg);z-index:30;pointer-events:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .note{display:none}.desk{min-height:86vw}.print{width:54%;touch-action:auto;cursor:default}.hero{overflow-x:clip}}
+
+section{padding:clamp(70px,10vw,150px) var(--pad)}
+.kick{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:clamp(28px,4vw,56px)}
+.h2{font-size:clamp(44px,7vw,128px);line-height:.9;letter-spacing:-.035em}
+
+/* manifesto column */
+.man{display:grid;grid-template-columns:1fr 2.2fr;gap:4vw;border-top:4px double var(--ink);margin-top:clamp(40px,6vw,90px)}
+.man p.big{font:300 clamp(28px,3.9vw,66px)/1.08 var(--serif);letter-spacing:-.02em}
+.man .side{position:relative}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;transform:rotate(-7deg);border-radius:6px;mix-blend-mode:multiply;opacity:.85;-webkit-mask:radial-gradient(circle at 30% 40%,#000 60%,#0009 61%,#000 75%)}
+@media(max-width:900px){.man{grid-template-columns:1fr}}
+
+/* folder tabs — capabilities */
+.folder{position:relative}
+.ftabs{display:flex;gap:6px;padding-left:18px;flex-wrap:wrap}
+.ftabs button{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:13px 22px 15px;border:1.5px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;background:var(--paper2);color:var(--ink);cursor:pointer;transform:translateY(8px);transition:transform .3s,background .3s}
+.ftabs button:hover{transform:translateY(3px)}
+.ftabs button[aria-selected=true]{background:var(--sheet);transform:translateY(1.5px);z-index:2;position:relative}
+.fsheet{border:1.5px solid var(--ink);background:var(--sheet);padding:clamp(26px,4vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;min-height:440px;box-shadow:8px 8px 0 var(--ink);position:relative;overflow:hidden}
+.fsheet h3{font-size:clamp(48px,7.6vw,140px);line-height:.86;letter-spacing:-.04em}
+.fsheet .no{position:absolute;right:26px;top:18px;font:900 120px/1 var(--serif);color:transparent;-webkit-text-stroke:1.5px var(--line)}
+.fsheet p{font-size:20px;max-width:36ch;align-self:end}
+.fsheet ul{list-style:none;margin-top:22px;font-family:var(--mono);font-size:13px}
+.fsheet li{padding:8px 0;border-top:1px dashed var(--line)}
+.fsheet .hand{align-self:start;margin-top:16px;transform:rotate(-3deg);display:block}
+.fpanel{display:contents}.fpanel[hidden]{display:none}
+.fsheet.flip{animation:flip .5s cubic-bezier(.2,.8,.1,1)}
+@keyframes flip{from{transform:translateY(14px) rotate(.6deg);opacity:.4}}
+@media(max-width:900px){.fsheet{grid-template-columns:1fr}.ftabs button{padding:11px 12px 13px;font-size:10.5px}}
+
+/* stacked study sheets */
+.studies{padding-bottom:40px}
+.sheet{position:sticky;background:var(--sheet);border:1.5px solid var(--ink);padding:clamp(16px,2.2vw,32px);display:grid;grid-template-columns:1.55fr 1fr;gap:3vw;margin-bottom:9vh;box-shadow:0 -10px 30px -18px #0007;transform-origin:50% 0}
+.sheet .mk{border:1px solid var(--line);align-self:start}
+.sheet .info{display:flex;flex-direction:column}
+.sheet h3{font-size:clamp(34px,4.2vw,72px);line-height:.92;letter-spacing:-.03em;margin:10px 0 16px}
+.sheet .sw{display:flex;gap:0;margin:22px 0 8px}
+.sheet .sw i{width:54px;height:54px;border:1.5px solid var(--ink);margin-right:-1.5px}
+.sheet .foot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.sheet .stamp{font-size:10.5px}
+@media(max-width:900px){.sheet{grid-template-columns:1fr;position:static;margin-bottom:26px}}
+
+/* method ticket */
+.ticket{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);background:var(--sheet);box-shadow:8px 8px 0 var(--red)}
+.tk{padding:28px 24px 34px;position:relative}
+.tk+.tk{border-left:2px dashed var(--ink)}
+.tk+.tk::before,.tk+.tk::after{content:"";position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.tk+.tk::before{top:-12px;clip-path:inset(50% 0 0 0)}.tk+.tk::after{bottom:-12px;clip-path:inset(0 0 50% 0)}
+.tk b{font:900 84px/1 var(--serif);display:block;color:var(--red)}
+.tk h3{font-size:30px;line-height:1;margin:14px 0 12px}
+.tk p{font-size:15.5px;color:#3b372f}
+@media(max-width:900px){.ticket{grid-template-columns:1fr}.tk+.tk{border-left:0;border-top:2px dashed var(--ink)}.tk+.tk::before,.tk+.tk::after{display:none}}
+
+/* index cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:0}
+.card{background:var(--sheet);padding:26px 26px 30px;box-shadow:0 1px 1px #0002,0 18px 30px -18px #0007;background-image:linear-gradient(var(--sheet) 62px,transparent 0),repeating-linear-gradient(transparent 0 31px,#2847d233 31px 32px);border-top:1px solid #e2401f66;transition:transform .4s cubic-bezier(.2,.8,.1,1)}
+.card:nth-child(1){transform:rotate(-1.6deg)}.card:nth-child(2){transform:rotate(.8deg) translateY(14px)}.card:nth-child(3){transform:rotate(-.6deg)}
+.card:hover{transform:rotate(0) translateY(-8px)}
+.card b{font:900 clamp(60px,7vw,116px)/.9 var(--serif);letter-spacing:-.04em;display:block}
+.card span{display:block;color:var(--red);margin:14px 0 8px}
+.card p{line-height:32px;font-size:16px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+
+/* rate card */
+.rate{border:1.5px solid var(--ink);background:var(--sheet);margin-top:46px}
+.row{display:grid;grid-template-columns:70px 1.1fr 1.6fr 240px 210px;gap:22px;align-items:center;padding:28px 26px;border-top:1.5px solid var(--ink);position:relative;transition:background .3s}
+.row:first-child{border-top:0}
+.row.head{padding-block:12px;background:var(--ink);color:var(--paper)}
+.row:not(.head):hover{background:#f6dc5a55}
+.row h3{font-size:clamp(28px,3vw,46px);line-height:1}
+.row .p{font:900 clamp(40px,4.4vw,72px)/1 var(--serif);letter-spacing:-.03em}
+.row .p small{display:block;font:400 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.row .inc{font-size:15px;color:#3b372f}
+.row .no{font:300 34px var(--serif);color:var(--mute)}
+.row .stamp{position:absolute;right:230px;top:-16px;background:var(--sheet);z-index:2}
+.row .btn{text-align:center;padding:14px 12px;font-size:12px}
+.fine{color:var(--mute);font-size:13px;margin-top:22px;max-width:88ch}
+@media(max-width:1000px){.row{grid-template-columns:1fr;gap:10px}.row.head{display:none}.row .stamp{right:16px}}
+
+/* postcard */
+.post{background:var(--sheet);border:1.5px solid var(--ink);display:grid;grid-template-columns:1.3fr 1fr;box-shadow:10px 10px 0 var(--ink);transform:rotate(-.7deg)}
+.post .l{padding:clamp(26px,4vw,60px);border-right:1.5px solid var(--ink)}
+.post .r{padding:clamp(26px,4vw,60px);display:flex;flex-direction:column;gap:18px;justify-content:flex-end;position:relative}
+.post h2{font-size:clamp(44px,6.6vw,118px);line-height:.88;letter-spacing:-.035em}
+.post p{margin:26px 0;max-width:44ch}
+.post .addr a{display:block;font:400 clamp(20px,2.2vw,32px) var(--serif);padding:12px 0;border-bottom:1.5px solid var(--ink);transition:color .2s,padding .3s}
+.post .addr a:hover{color:var(--red);padding-left:12px}
+.post .pstamp{position:absolute;right:26px;top:26px;width:104px;height:128px;border:1.5px solid var(--ink);display:grid;place-items:center;text-align:center;font:900 44px/.8 var(--serif);color:var(--red);background:repeating-linear-gradient(45deg,transparent 0 6px,#e2401f14 6px 7px);outline:5px dotted var(--sheet);outline-offset:-3px;transform:rotate(4deg)}
+.post .pstamp small{display:block;font:400 9px var(--mono);letter-spacing:.1em;color:var(--ink)}
+@media(max-width:900px){.post{grid-template-columns:1fr}.post .l{border-right:0;border-bottom:1.5px solid var(--ink)}.post .pstamp{position:static;margin-bottom:10px}}
+footer{padding:26px var(--pad) 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--mute)}
+footer a:hover{color:var(--red)}
+
+.rv{opacity:0;transform:translateY(34px) rotate(.6deg);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.1,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hl{background-size:100% 100%}}
+/* type system: Bespoke Serif / Supreme / Courier Prime / Reenie Beanie */
+html{font-synthesis:none}
+.mono{font-size:12.5px;letter-spacing:.06em}
+.hand{font-size:34px;line-height:.9}
+.btn{font-weight:700;font-size:13.5px}
+.print .lab{font-size:10.5px}
+/* Motion & social drawer: the supplied artwork, shown exactly as delivered (it includes its own tabs) */
+.fshot{position:relative;line-height:0}
+.fshot[hidden]{display:none}
+.fshot img{display:block;width:100%;height:auto}
+.fshot button{position:absolute;background:transparent;border:0;cursor:pointer;border-radius:10px 10px 0 0}
+.fshot button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.folder.shot .ftabs,.folder.shot .fsheet{display:none}
+.fshot.flip{animation:flip .5s cubic-bezier(.2,.8,.1,1)}
+/* special order: the elite tier, set under the rate card like a slip clipped to it */
+.order{position:relative;margin-top:34px;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1fr 1.4fr;box-shadow:10px 10px 0 var(--red);transform:rotate(-.5deg)}
+.order .stamp{position:absolute;right:26px;top:-18px;background:var(--sheet);mix-blend-mode:normal;opacity:1;z-index:2}
+.order .o-l{padding:clamp(26px,3.4vw,48px);border-right:1.5px dashed #efe9dc66}
+.order h3{font-size:clamp(34px,4vw,64px);line-height:.95;letter-spacing:-.03em;margin:14px 0 0}
+.order h3 em{color:#ff7a5c}
+.order .o-p{font:800 clamp(60px,7.4vw,124px)/.9 var(--serif);letter-spacing:-.04em;margin:22px 0 4px}
+.order .o-p small{display:block;font:400 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#bdb5a4;margin-top:12px}
+.order p{margin:20px 0 26px;max-width:40ch;color:#e4dccb}
+.order .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.order .o-r{list-style:none;counter-reset:o;display:grid;grid-template-columns:1fr 1fr;align-content:center}
+.order .o-r li{counter-increment:o;padding:24px 28px;border-top:1.5px dashed #efe9dc40;font-size:15px;color:#cfc7b6;line-height:1.5}
+.order .o-r li:nth-child(-n+2){border-top:0}.order .o-r li:nth-child(odd){border-right:1.5px dashed #efe9dc40}
+.order .o-r b{display:block;font:400 clamp(20px,1.8vw,27px)/1.15 var(--serif);color:var(--paper);margin-bottom:8px}
+.order .o-r b::before{content:counter(o,upper-alpha) ". ";color:#ff7a5c;font-style:italic}
+@media(max-width:1000px){.order{grid-template-columns:1fr;transform:none}.order .o-l{border-right:0;border-bottom:1.5px dashed #efe9dc66}.order .o-r{grid-template-columns:1fr}.order .o-r li:nth-child(2){border-top:1.5px dashed #efe9dc40}.order .o-r li:nth-child(odd){border-right:0}}
+</style>
+</head>
+<body>
+<header class="mast" id="top">
+  <div class="top mono"><span>Vol. 01 — The handmade issue</span><span>Websites · Brands · Campaigns · Motion</span><span>Metro Atlanta, GA</span></div>
+  <div class="name">Palace <i>&amp;</i> Facet</div>
+</header>
+<nav class="tabs mono"><a href="#make">What we make</a><a href="#studies">Studies</a><a href="#method">Method</a><a href="#rates">Rate card</a><a href="#write">Free report →</a></nav>
+
+<section class="hero" style="padding-bottom:0">
+  <div>
+    <h1 class="rv in">A good first impression is <em>made by hand.</em></h1>
+    <p class="lede">You get five seconds. We design the website, the brand and the campaign that <span class="hl in">make saying yes effortless</span> for local businesses.</p>
+    <a class="btn" href="#write">Get a free 45-minute report</a>
+    <span class="hand note">↗ go on, move the prints around</span>
+  </div>
+  <div class="desk" id="desk" aria-label="Five concept website prints you can drag around"></div>
+</section>
+
+<section class="man">
+  <div class="side"><div class="mono" style="margin-bottom:26px">Editor's note</div><span class="stamp">No shared templates</span><p class="hand" style="margin-top:30px;transform:rotate(-2deg)">every build starts<br>from a blank sheet.</p></div>
+  <p class="big rv">Most local businesses win customers in person and <em>lose them online.</em> We close that gap with work crafted from scratch for the people who actually buy from you, then we keep it <span class="hl">sharp every month.</span></p>
+</section>
+
+<section id="make">
+  <div class="kick mono"><span>§ 1 — What we make</span><span>Four drawers</span></div>
+  <div class="folder rv">
+    <div class="ftabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="0">Websites</button><button role="tab" aria-selected="false" data-t="1">Brand identity</button><button role="tab" aria-selected="false" data-t="2">Ads &amp; campaigns</button><button role="tab" aria-selected="false" data-t="3">Motion &amp; social</button>
+    </div>
+    <div class="fshot" id="fshot" hidden><img id="fimg" alt="" decoding="async"></div>
+    <div class="fsheet" id="fsheet">
+      <span class="no" id="fno">01</span>
+      <div class="fpanel"><div><h3>Web<em>sites</em></h3><span class="hand">yours to own, day one</span></div><div style="align-self:end"><p>Custom sites, landing pages and online stores, designed around how your buyers decide.</p><ul><li>Custom design, never a template</li><li>Inquiry and booking pathways</li><li>Live 48–72 hours after onboarding</li></ul></div></div>
+      <div class="fpanel" hidden><div><h3>Brand <em>identity</em></h3><span class="hand">look like the obvious choice</span></div><div style="align-self:end"><p>Names, marks, type and colour that give a neighbourhood business a face worth remembering.</p><ul><li>Naming and logo marks</li><li>Type and colour systems</li><li>Art direction for every touchpoint</li></ul></div></div>
+      <div class="fpanel" hidden><div><h3>Ads &amp; <em>campaigns</em></h3><span class="hand">the ad and the page agree</span></div><div style="align-self:end"><p>Campaign creative paired with message-matched landing pages, so paid clicks land somewhere that keeps the promise.</p><ul><li>Campaign concepts and ad creative</li><li>Message-matched landing pages</li><li>Local search and maps presence</li></ul></div></div>
+      <div class="fpanel" hidden><div><h3>Motion &amp; <em>social</em></h3><span class="hand">same face, everywhere</span></div><div style="align-self:end"><p>Video, motion graphics and social content that carry one identity everywhere your customers scroll.</p><ul><li>Short-form video and motion</li><li>Social content systems</li><li>Launch and campaign assets</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="studies" id="studies">
+  <div class="kick mono"><span>§ 2 — Studies</span><span>Illustrative concepts · not client work</span></div>
+  <h2 class="h2 rv" style="margin-bottom:50px">Five trades.<br>Five <em>different faces.</em></h2>
+  <div id="sheets"></div>
+</section>
+
+<section id="method">
+  <div class="kick mono"><span>§ 3 — Method</span><span>Admit four</span></div>
+  <h2 class="h2 rv" style="margin-bottom:46px">Four steps. <em>No surprises.</em></h2>
+  <div class="ticket rv">
+    <div class="tk"><b>1</b><h3>Live site scan</h3><p>Give us your domain. We pinpoint the real gaps in clarity, speed, mobile, trust and booking.</p></div>
+    <div class="tk"><b>2</b><h3>Operational review</h3><p>We learn how your business earns trust and map an angle that turns visitors into inquiries.</p></div>
+    <div class="tk"><b>3</b><h3>Custom build</h3><p>Your storefront, inquiry routing and connected booking, POS or CRM tools, shipped together.</p></div>
+    <div class="tk"><b>4</b><h3>Launch and care</h3><p>Pre-launch checks, ongoing SEO, GEO and AEO care, and routine monthly updates.</p></div>
+  </div>
+</section>
+
+<section class="cards">
+  <div class="card rv"><b>0</b><span class="mono">Shared templates</span><p>Every layout is crafted around your specific buyers and market.</p></div>
+  <div class="card rv"><b>48–72h</b><span class="mono">Go-live after onboarding</span><p>Your site goes live within 48–72 hours of completed onboarding.</p></div>
+  <div class="card rv"><b>1:1</b><span class="mono">Direct creator access</span><p>You work with the person building it. No middlemen, fast iteration.</p></div>
+</section>
+
+<section id="rates">
+  <div class="kick mono"><span>§ 4 — Rate card</span><span>Prices printed in full</span></div>
+  <h2 class="h2 rv">Three ways to <em>work together.</em></h2>
+  <div class="rate rv">
+    <div class="row head mono"><span>No.</span><span>Track</span><span>What's included</span><span>Price</span><span></span></div>
+    <div class="row"><span class="no">01</span><h3>Website Only</h3><p class="inc">Deep operational review, an original brand-aligned website, a one-on-one video walkthrough, and inquiry and booking pathways. You own the code and the domain.</p><div class="p">$299<small>One time · no monthly</small></div><a class="btn ghost" href="mailto:hello@palacefacet.com?subject=Website%20Only%20%E2%80%94%20%24299">Start →</a></div>
+    <div class="row"><span class="no">02</span><h3>Supplements</h3><p class="inc">Custom website included with $0 setup, Google Business Profile optimisation, SEO, GEO and AEO, reputation tools, and monthly updates and reviews.</p><div class="p">$295<small>Per month · site included</small></div><a class="btn ghost" href="mailto:hello@palacefacet.com?subject=Supplements%20%E2%80%94%20%24295%2Fmo">Start →</a></div>
+    <div class="row"><span class="stamp">Best value</span><span class="no">03</span><h3>Flagship <em>Renovation</em></h3><p class="inc">Everything in Supplements, plus bespoke industry design, booking, POS, CRM and accounting sync, tailored operational tools and weekly collaboration during the build.</p><div class="p">$395<small>Per month · + $499 build</small></div><a class="btn" href="mailto:hello@palacefacet.com?subject=Flagship%20Renovation">Launch →</a></div>
+  </div>
+  <div class="order rv">
+    <span class="stamp">By application</span>
+    <div class="o-l">
+      <div class="mono">No. 04 — Special order</div>
+      <h3>Bespoke World <em>&amp; Campaign</em></h3>
+      <div class="o-p">$3,500+<small>Custom sprint or retainer · 2–5 weeks</small></div>
+      <p>For the business that wants a completely new way to do business: a full brand world, the systems behind it, and the campaigns that carry it.</p>
+      <a class="btn" href="mailto:hello@palacefacet.com?subject=Bespoke%20World%20%26%20Campaign">Scope a bespoke world →</a>
+    </div>
+    <ol class="o-r">
+      <li><b>Brand identity system</b>Complete identity and standards manual: marks, type, colour and tokens.</li>
+      <li><b>Business automation</b>The processes that run your day, automated: lead routing, follow-up, booking, quoting and reporting.</li>
+      <li><b>Interactive flagship</b>Custom WebGL and 3D product or architectural configurators.</li>
+      <li><b>Multi-channel ad creative</b>Vertical motion hooks, out-of-home and search landing systems.</li>
+      <li><b>Research and testing</b>Voice-of-customer forensics, a competitive white-space dossier and an A/B testing matrix.</li>
+      <li><b>Dedicated production pod</b>A principal creative and engineering team on your build from start to finish.</li>
+    </ol>
+  </div>
+  <p class="fine">Monthly plans are month-to-month and can be cancelled any time before the current period ends. Supplements begins with the first month paid upfront. Flagship timing is agreed after discovery.</p>
+</section>
+
+<section id="write">
+  <div class="post rv">
+    <div class="l"><div class="mono" style="margin-bottom:22px">Free 45-minute email report · zero obligation</div><h2>What's holding you <em>back?</em></h2><p>Send your website, Google Business page or Facebook page. Within 45 minutes you get a plain report on what is broken, what is fine and what is working against your local competitors. No sales call.</p><a class="btn" href="mailto:hello@palacefacet.com?subject=Free%2045-minute%20report">Request my report</a></div>
+    <div class="r"><div class="pstamp"><div>P<i style="font-weight:300">&amp;</i>F<small>ATLANTA · GA</small></div></div><span class="hand">write or call —</span><div class="addr"><a href="mailto:hello@palacefacet.com">hello@palacefacet.com</a><a href="tel:+17707273498">(770) 727-3498</a><a href="#rates">See the rate card</a></div></div>
+  </div>
+</section>
+
+<footer class="mono"><span>© Palace &amp; Facet · Metro Atlanta</span><span>Direction 02 of 03 — Paper · <a href="../noir/">01 Noir</a> · <a href="../loud/">03 Loud</a> · <a href="../">Index</a></span></footer>
+
+<script src="../shared/concepts.js?v=9"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* desk prints */
+const desk=$("#desk");const spots=innerWidth>900?[[2,4,-7],[38,0,5],[18,30,-2],[44,44,8],[0,52,-5]]:[[0,2,-5],[42,0,4],[20,26,-2],[43,47,5],[2,51,-4]];let z=10;
+PF.concepts.forEach((c,i)=>{const p=document.createElement('div');p.className='print';const s=spots[i];
+  p.style.cssText=`left:${s[0]}%;top:${s[1]}%;transform:rotate(${s[2]}deg);z-index:${i+1};transition-delay:${i*90}ms`;p.dataset.r=s[2];
+  p.innerHTML=PF.mock(c.id)+`<div class="lab mono"><span>${c.n} — ${c.name}</span><span>Concept study</span></div>`;desk.appendChild(p);
+  setTimeout(()=>{p.classList.add('dealt');setTimeout(()=>p.style.transitionDelay='0ms',1200)},150);
+  if(matchMedia('(min-width:901px)').matches){let sx,sy,ox=0,oy=0,on=false;
+    p.addEventListener('pointerdown',e=>{on=true;sx=e.clientX-ox;sy=e.clientY-oy;p.setPointerCapture(e.pointerId);p.classList.add('drag');p.style.zIndex=++z});
+    p.addEventListener('pointermove',e=>{if(!on)return;ox=e.clientX-sx;oy=e.clientY-sy;p.style.transform=`translate(${ox}px,${oy}px) rotate(${+p.dataset.r+ox*.01}deg) scale(1.03)`});
+    const up=()=>{if(!on)return;on=false;p.classList.remove('drag');p.style.transform=`translate(${ox}px,${oy}px) rotate(${+p.dataset.r+ox*.01}deg)`};
+    p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up);}
+});
+
+/* folder tabs */
+const panels=$$('.fpanel'),fs=$('#fsheet');
+/* each drawer is the supplied artwork, shown as delivered. The art includes its own tab row, so invisible
+   buttons sit over the drawn tabs (positions are per image, in % of the image). */
+const tabBtns=$$('.ftabs button'),shot=$('#fshot'),fimg=$('#fimg'),folder=$('.folder');
+const NAMES=['Websites','Brand identity','Ads and campaigns','Motion and social'];
+const SHOTS=[
+  {src:'img/websites.webp',w:3069,h:1312,top:6.2,ht:7,hot:[[0,3.8,8.9],[1,13.1,13.3],[2,26.8,13.8],[3,41,13.9]]},
+  {src:'img/brand-identity.webp?2',w:2834,h:1148,top:2.4,ht:7.4,hot:[[0,4.5,9],[1,13.9,13.3],[2,27.6,14],[3,42.1,13.8]]},
+  {src:'img/ads-campaigns.webp',w:3223,h:1280,top:1,ht:7.6,hot:[[0,3,9.3],[1,12.7,13.6],[2,26.5,14.1],[3,41,14.1]]},
+  {src:'img/motion-social.webp',w:3121,h:1312,top:4.6,ht:8.2,hot:[[0,1.8,9.4],[1,11.6,13.4],[2,25.4,14.3],[3,40,14.2]]}
+];
+SHOTS.forEach(o=>{const i=new Image();i.src=o.src});   /* fetch all four up front so switching is instant */
+let useShots=matchMedia('(min-width:760px)').matches;   /* on phones the artwork would be too small to read, so the live text drawers are used */
+fimg.addEventListener('error',()=>{useShots=false;folder.classList.remove('shot');shot.hidden=true});
+function openDrawer(t,quiet){
+  tabBtns.forEach((x,i)=>x.setAttribute('aria-selected',i===t));panels.forEach((p,i)=>p.hidden=i!==t);$('#fno').textContent='0'+(t+1);
+  if(useShots){const o=SHOTS[t];fimg.width=o.w;fimg.height=o.h;fimg.src=o.src;fimg.alt=panels[t].textContent.replace(/\s+/g,' ').trim();
+    shot.querySelectorAll('button').forEach(b=>b.remove());
+    o.hot.forEach(([k,l,w])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',NAMES[k]);if(k===t)b.setAttribute('aria-current','true');
+      b.style.cssText=`left:${l}%;width:${w}%;top:${o.top}%;height:${o.ht}%`;b.onclick=()=>openDrawer(k);shot.appendChild(b)});
+    folder.classList.add('shot');shot.hidden=false}
+  if(quiet)return;const el=useShots?shot:fs;el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')}
+tabBtns.forEach(b=>b.addEventListener('click',()=>openDrawer(+b.dataset.t)));
+openDrawer(0,true);
+
+/* stacked sheets */
+const sh=$('#sheets');
+PF.concepts.forEach((c,i)=>{sh.insertAdjacentHTML('beforeend',`<article class="sheet" style="top:${64+i*16}px"><div class="mk">${PF.mock(c.id)}</div><div class="info"><div class="mono" style="display:flex;justify-content:space-between"><span>Study ${c.n} / 05</span><span>${c.kind}</span></div><h3>${c.name}</h3><p>${c.blurb}</p><div class="sw"><i style="background:${c.ground}"></i><i style="background:${c.color}"></i><i style="background:${c.ink}"></i></div><div class="foot"><a class="btn ghost" href="#rates">Yours, from $299</a><span class="stamp">Concept · not client work</span></div></div></article>`)});
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv:not(.in)').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

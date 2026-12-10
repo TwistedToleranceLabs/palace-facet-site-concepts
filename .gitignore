@@ -1,0 +1,8 @@
+# local preview config and scratch files
+.claude/
+_peek/
+**/_peek.jpg
+loud/img/hero-ref.webp
+loud/img/hero-ref-small.jpg
+# not referenced by any page, and not created in this build
+noir/assets/
