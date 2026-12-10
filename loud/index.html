@@ -64,10 +64,42 @@ nav .cta{background:var(--cream);color:var(--ink)}
 @media(max-width:760px){.s3,.s2,.s4{display:none}.s1{width:100px;height:100px;font-size:26px;top:11%}.s4{bottom:32%}}
 
 /* marquee */
-.mq{background:var(--ink);color:var(--yellow);padding:16px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.6deg) scale(1.03);border-block:var(--b);position:relative;z-index:6}
-.mq div{display:inline-block;animation:mq 26s linear infinite;font:800 clamp(28px,4vw,64px) var(--d);text-transform:uppercase;font-stretch:75%}
-.mq span{margin:0 .5em}.mq span:nth-child(even){color:var(--pink)}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* the race: a moving walkway where the four services jostle for first place */
+.mq{--u:1;background:var(--ink);overflow:hidden;transform:rotate(-1.6deg) scale(1.03);border-block:var(--b);position:relative;z-index:6;height:calc(172px*var(--u))}
+.mq .belt{position:absolute;left:0;right:0;bottom:0;height:calc(30px*var(--u));background:repeating-linear-gradient(90deg,#2c2c2c 0 calc(22px*var(--u)),#1b1b1b 0 calc(44px*var(--u)));border-top:3px solid var(--yellow)}
+.mq .belt::after{content:"";position:absolute;left:0;right:0;bottom:calc(9px*var(--u));border-top:2px dashed #ffd60a55}
+.rc{position:absolute;left:0;bottom:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));z-index:var(--z);will-change:transform}
+.rc .bd{position:absolute;inset:0 0 calc(12px*var(--u));border:3px solid var(--ink);border-radius:calc(10px*var(--u));box-shadow:0 0 0 2px var(--cream);transform-origin:50% 100%;overflow:hidden}
+.rc .wh{position:absolute;bottom:0;width:calc(22px*var(--u));height:calc(22px*var(--u));border-radius:50%;background:var(--ink);border:3px solid var(--cream);box-sizing:border-box}
+.rc .wh::after{content:"";position:absolute;inset:22%;border-radius:50%;background:var(--yellow);border-top:3px solid var(--ink)}
+.rc .wh.a{left:12%}.rc .wh.b{right:12%}
+.rc .lb{position:absolute;left:50%;bottom:calc(100% + 6px*var(--u));transform:translateX(-50%);font:400 calc(15px*var(--u))/1 var(--d);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:calc(4px*var(--u)) calc(9px*var(--u)) calc(3px*var(--u))}
+.rc .zz{position:absolute;right:100%;top:22%;width:calc(46px*var(--u));height:56%;opacity:0;background:repeating-linear-gradient(180deg,var(--cream) 0 2px,transparent 2px 9px);-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000);transition:opacity .25s}
+.rc.fast .zz{opacity:.7}
+.rc .lb{transition:opacity .25s,transform .25s}.rc.tuck .lb{opacity:0;transform:translateX(-50%) translateY(6px)}
+.rc .yay{position:absolute;left:calc(100% + 6px*var(--u));bottom:62%;z-index:9;text-shadow:0 2px 0 var(--ink);font:400 calc(16px*var(--u))/1 'Gochi Hand',cursive;color:var(--yellow);white-space:nowrap;opacity:0;transform:rotate(-8deg) translateY(6px) scale(.6);transition:opacity .2s,transform .35s cubic-bezier(.3,2,.4,1)}
+.rc.pass .yay{opacity:1;transform:rotate(-8deg) translateY(0) scale(1)}
+/* websites: a little browser window */
+.r-web .bd{background:var(--cream)}
+.r-web .bd::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:radial-gradient(circle at 10px 50%,var(--pink) 3px,transparent 3.5px),radial-gradient(circle at 20px 50%,var(--yellow) 3px,transparent 3.5px),radial-gradient(circle at 30px 50%,var(--mint) 3px,transparent 3.5px),#fff;border-bottom:2px solid var(--ink)}
+.r-web .bd::after{content:"";position:absolute;left:10%;right:10%;top:34%;bottom:12%;background:linear-gradient(var(--pink),var(--pink)) 0 0/58% 26% no-repeat,linear-gradient(#12121233,#12121233) 0 44%/86% 10% no-repeat,linear-gradient(#12121233,#12121233) 0 62%/70% 10% no-repeat,linear-gradient(var(--blue),var(--blue)) 0 100%/38% 22% no-repeat}
+/* brand identity: a logo card with its swatches */
+.r-brand .bd{background:var(--yellow)}
+.r-brand .bd::before{content:"";position:absolute;left:50%;top:14%;width:42%;aspect-ratio:1;transform:translateX(-50%);background:var(--ink);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.r-brand .bd::after{content:"";position:absolute;left:14%;right:14%;bottom:10%;height:18%;background:radial-gradient(circle,var(--pink) 45%,var(--ink) 47%,var(--ink) 58%,transparent 60%) 0 0/33.3% 100%,radial-gradient(circle,var(--blue) 45%,var(--ink) 47%,var(--ink) 58%,transparent 60%) 50% 0/33.3% 100% no-repeat,radial-gradient(circle,var(--mint) 45%,var(--ink) 47%,var(--ink) 58%,transparent 60%) 100% 0/33.3% 100% no-repeat;background-repeat:no-repeat}
+/* ads & campaigns: a billboard cart */
+.r-ads .bd{background:var(--mint);display:grid;place-items:center;font:400 calc(24px*var(--u))/.9 var(--d);text-transform:uppercase;color:var(--ink);text-align:center}
+.r-ads .bd b{font-weight:400;display:block;background:var(--cream);border:2px solid var(--ink);padding:calc(3px*var(--u)) calc(6px*var(--u)) calc(1px*var(--u));transform:rotate(-4deg)}
+.r-ads .bd small{display:block;font-size:.55em;margin-top:calc(4px*var(--u))}
+/* motion & social: a phone mid-video, hearts drifting up */
+.r-motion .bd{background:var(--tomato);border-radius:calc(14px*var(--u))}
+.r-motion .bd::before{content:"";position:absolute;left:50%;top:44%;width:30%;aspect-ratio:1;transform:translate(-40%,-50%);background:var(--cream);clip-path:polygon(0 0,100% 50%,0 100%)}
+.r-motion .bd::after{content:"";position:absolute;left:14%;right:14%;bottom:12%;height:6%;border-radius:9px;background:linear-gradient(var(--yellow),var(--yellow)) 0 0/62% 100% no-repeat,#12121255}
+.r-motion .ht{position:absolute;right:-4%;top:6%;width:calc(16px*var(--u));height:calc(16px*var(--u));background:var(--pink);clip-path:path('M8 15 1.5 8.5A3.9 3.9 0 0 1 8 3.6 3.9 3.9 0 0 1 14.5 8.5Z');animation:heart 1.8s ease-out infinite;opacity:0}
+.r-motion .ht+.ht{animation-delay:.9s;right:10%}
+.r-brand .lb,.r-motion .lb{bottom:calc(100% + 18px*var(--u))}
+@media(min-width:1100px){.mq{--u:1.15}}@media(max-width:560px){.mq{--u:.8}}
+@keyframes heart{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.1) rotate(14deg)}}
 
 section{padding:clamp(90px,12vw,180px) var(--pad);position:relative}
 .h2{font-size:clamp(60px,12vw,220px)}
@@ -271,7 +303,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid cur
   <div class="hero-b"><p>You get one first impression and about five seconds to make it. We build websites, brands and campaigns that make <span class="scr">them count.</span></p><span class="ctaw"><a class="btn" href="#contact">Get a free 45-min report <b>→</b></a><svg class="spk q1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6.5 3.6 9.3 11 11-7.4 1.700-10 4.500-11 11-1-6.500-3.600-9.300-11-11 7.400-1.700 10-4.500 11-11z"/></svg><svg class="spk q2 wh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6.5 3.6 9.3 11 11-7.4 1.700-10 4.500-11 11-1-6.500-3.600-9.300-11-11 7.400-1.700 10-4.500 11-11z"/></svg><svg class="tik q3" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 25 10 13M15 27l1-14M25 26l-3-11"/></svg></span></div>
 </header>
 
-<div class="mq" aria-hidden="true"><div><span>Websites</span><span>✦</span><span>Brand identity</span><span>✦</span><span>Ads &amp; campaigns</span><span>✦</span><span>Motion &amp; social</span><span>✦</span><span>Websites</span><span>✦</span><span>Brand identity</span><span>✦</span><span>Ads &amp; campaigns</span><span>✦</span><span>Motion &amp; social</span><span>✦</span></div></div>
+<div class="mq" aria-hidden="true">
+  <div class="belt"></div>
+  <div class="rc r-web" style="--w:112px;--h:84px;--y:16px;--z:2"><b class="lb">Websites</b><span class="zz"></span><div class="bd"></div><i class="wh a"></i><i class="wh b"></i><span class="yay">see ya!</span></div>
+  <div class="rc r-brand" style="--w:88px;--h:94px;--y:22px;--z:1"><b class="lb">Brand identity</b><span class="zz"></span><div class="bd"></div><i class="wh a"></i><i class="wh b"></i><span class="yay">on brand!</span></div>
+  <div class="rc r-ads" style="--w:104px;--h:86px;--y:12px;--z:3"><b class="lb">Ads &amp; campaigns</b><span class="zz"></span><div class="bd"><span><b>Ad</b><small>now live</small></span></div><i class="wh a"></i><i class="wh b"></i><span class="yay">coming thru!</span></div>
+  <div class="rc r-motion" style="--w:64px;--h:100px;--y:19px;--z:2"><b class="lb">Motion &amp; social</b><span class="zz"></span><div class="bd"></div><i class="ht"></i><i class="ht"></i><i class="wh a"></i><i class="wh b"></i><span class="yay">going viral!</span></div>
+</div>
 
 <section id="does" data-bg="#fff3dc" data-fg="#121212">
   <span class="tag">What we do</span>
@@ -358,6 +396,46 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid cur
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* the race: four services ride a walkway left to right. Each one surges and eases on its own rhythm,
+   so they keep overtaking each other; whoever just took the lead calls it out */
+(function(){
+  const band=$('.mq'),belt=band.querySelector('.belt'),R=[...band.querySelectorAll('.rc')];
+  const S=R.map((el,i)=>({el,bd:el.querySelector('.bd'),wh:[...el.querySelectorAll('.wh')],
+    z:+getComputedStyle(el).zIndex||0,w1:.8+i*.21,p1:i*1.9,w2:1.1+i*.21,p2:i*2.7,w3:.2+i*.037,p3:i*1.6,pos:0,passT:0}));
+  let W=0,u=1,P=0,gap=0;
+  const size=()=>{W=band.clientWidth;u=parseFloat(getComputedStyle(band).getPropertyValue('--u'))||1;
+    S.forEach(s=>s.ow=s.el.offsetWidth);const maxw=140*u;P=W+maxw*2;gap=W/12};
+  size();addEventListener('resize',size);
+  S.forEach((s,i)=>s.pos=W*.9-i*gap);   /* start strung out, already mid-race */
+  const place=(s,x,y,lean)=>{s.el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(2)}px,0)`;
+    s.bd.style.transform=`skewX(${lean.toFixed(2)}deg)`};
+  const draw=()=>S.forEach(s=>{const x=((s.pos%P)+P)%P-140*u;place(s,x,0,0)});
+  if(RM){draw();return}
+  let vis=false,t=0,prev=0,belt0=0;
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){prev=performance.now();requestAnimationFrame(tick)}}).observe(band);
+  function tick(now){
+    if(!vis)return;
+    const dt=Math.min(.05,(now-prev)/1000);prev=now;t+=dt;
+    const v=Math.max(120,W/9);
+    for(const s of S){
+      /* quick surges, small jitters, and a slow tide that strings the field out and bunches it back up */
+      const k=Math.max(.3,1+.45*Math.sin(t*s.w1+s.p1)+.12*Math.sin(t*s.w2+s.p2)+.2*Math.sin(t*s.w3+s.p3));
+      s.pos+=v*k*dt;s.k=k;
+      const x=s.x=((s.pos%P)+P)%P-140*u,bob=Math.sin(t*11+s.p2)*1.3*u;
+      place(s,x,bob,-(k-1)*22);
+      const turn=(s.pos/(11*u))*57.3;s.wh.forEach(w=>w.style.transform=`rotate(${turn.toFixed(0)}deg)`);
+      s.el.classList.toggle('fast',k>1.16)}
+    /* a pass: someone moves from behind a rival to ahead of it (compared on the unwrapped track) */
+    for(const a of S)for(const b of S){if(a===b)continue;
+      const ahead=a.pos>b.pos;if(a.was&&a.was.get(b)===false&&ahead&&t-a.passT>3.2){a.passT=t;a.el.classList.add('pass');setTimeout(()=>a.el.classList.remove('pass'),1200)}
+      (a.was||(a.was=new Map)).set(b,ahead)}
+    /* when racers bunch up, only the one in front keeps its name tag, so the tags never pile up */
+    for(const a of S){const ax=a.x;
+      a.el.classList.toggle('tuck',S.some(b=>b!==a&&Math.abs(b.x-ax)<Math.max(a.ow,b.ow)*1.15&&(b.z>a.z||b.z===a.z&&b.pos>a.pos)))}
+    belt0+=v*dt*.55;belt.style.backgroundPosition=`${(belt0%(44*u)).toFixed(1)}px 0`;
+    requestAnimationFrame(tick)}
+})();
 
 /* headline letters + eye */
 let k=0;$$('.hero h1 .ln').forEach(l=>{l.innerHTML=[...l.dataset.t].map(c=>{const d=(k++)*55;return c==='O'?`<span class="ch eyech" style="animation-delay:${d}ms"><span class="eye"><i></i></span><svg class="spk e1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6.5 3.6 9.3 11 11-7.4 1.700-10 4.500-11 11-1-6.500-3.600-9.300-11-11 7.400-1.700 10-4.500 11-11z"/></svg><svg class="spk e2 wh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6.5 3.6 9.3 11 11-7.4 1.700-10 4.500-11 11-1-6.500-3.600-9.300-11-11 7.400-1.700 10-4.500 11-11z"/></svg><svg class="tik e3" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 25 10 13M15 27l1-14M25 26l-3-11"/></svg><svg class="tik e4" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 25 10 13M15 27l1-14M25 26l-3-11"/></svg></span>`:`<span class="ch" style="animation-delay:${d}ms">${c}</span>`}).join('')});
